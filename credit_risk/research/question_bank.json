@@ -1,0 +1,105 @@
+{
+  "bank_version": "2026.1",
+  "description": "Mandatory public-source research questions for a corporate credit case. Owned by policy, not by the model. Placeholders are filled from CompanySeed and the extracted financial context.",
+  "questions": [
+    {
+      "id": "identity_confirmation",
+      "text": "Is the entity in the search results the same legal entity as the borrower, and what is its official website or registry record?",
+      "dimension": "general_news",
+      "weight": 3.0,
+      "queries": [
+        "{company} official website",
+        "{company} {country} company registration",
+        "\"{company}\" {industry}"
+      ]
+    },
+    {
+      "id": "recent_material_developments",
+      "text": "What material corporate developments have been announced in the last 12 months (ownership, financing, expansion, closures, leadership)?",
+      "dimension": "general_news",
+      "weight": 2.0,
+      "queries": [
+        "{company} news",
+        "{company} announcement {year}",
+        "{company} {country} latest news"
+      ]
+    },
+    {
+      "id": "adverse_legal_regulatory",
+      "text": "Is there any fraud, investigation, litigation, regulatory action, fine, penalty, or sanction involving the borrower?",
+      "dimension": "adverse",
+      "weight": 3.5,
+      "queries": [
+        "{company} fraud OR investigation OR lawsuit OR scandal",
+        "{company} regulatory OR penalty OR fine OR enforcement action",
+        "{company} court case OR legal proceedings"
+      ]
+    },
+    {
+      "id": "sanctions_debarment",
+      "text": "Is the borrower or its owners subject to sanctions, export controls, debarment, or a financial-crime enforcement action?",
+      "dimension": "adverse",
+      "weight": 3.0,
+      "queries": [
+        "{company} sanctions OR debarment OR export controls",
+        "{company} money laundering OR bribery OR corruption",
+        "\"{company}\" OFAC OR EU sanctions OR World Bank debarment"
+      ]
+    },
+    {
+      "id": "insolvency_default_distress",
+      "text": "Is there any insolvency, administration, bankruptcy, restructuring, payment default, covenant breach, or distressed financing event?",
+      "dimension": "credit_distress",
+      "weight": 3.5,
+      "queries": [
+        "{company} insolvency OR bankruptcy OR administration OR liquidation",
+        "{company} restructuring OR default OR covenant breach OR forbearance",
+        "{company} missed payment OR credit event OR distress"
+      ]
+    },
+    {
+      "id": "audit_accounting_integrity",
+      "text": "Is there any audit qualification, accounting restatement, auditor resignation, internal-control failure, or going-concern warning?",
+      "dimension": "governance",
+      "weight": 3.0,
+      "queries": [
+        "{company} audit qualification OR restatement OR auditor resignation",
+        "{company} going concern OR material weakness OR accounting irregularity",
+        "{company} delayed accounts OR qualified opinion"
+      ]
+    },
+    {
+      "id": "management_ownership_governance",
+      "text": "Has there been material CEO/CFO/board turnover, a governance dispute, or a change of control or beneficial ownership?",
+      "dimension": "governance",
+      "weight": 2.0,
+      "queries": [
+        "{company} CEO OR CFO OR board resignation OR appointment",
+        "{company} shareholder OR ownership change OR takeover",
+        "{company} governance dispute OR activist investor"
+      ]
+    },
+    {
+      "id": "financial_performance_trajectory",
+      "text": "What do the latest public results and guidance show about revenue, profitability, cash flow, and liquidity trajectory?",
+      "dimension": "financial_performance",
+      "weight": 2.0,
+      "queries": [
+        "{company} results OR revenue OR profit OR guidance",
+        "{company} earnings OR financial performance {year}",
+        "{company} liquidity OR cash flow OR going concern"
+      ]
+    },
+    {
+      "id": "market_credit_view",
+      "text": "What are rating agencies, analysts, lenders, and bond investors saying about the borrower's credit quality?",
+      "dimension": "market_view",
+      "weight": 2.0,
+      "queries": [
+        "{company} rating OR downgrade OR outlook",
+        "{company} bond OR credit spread OR lender",
+        "{company} analyst OR investor view"
+      ]
+    }
+  ]
+}
